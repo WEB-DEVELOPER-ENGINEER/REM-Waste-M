@@ -1,0 +1,9 @@
+language = "typescript"
+entrypoint = "server/dist/index.js"
+
+[run]
+command = "npm run dev"
+
+[deployment]
+build = "npm run build"
+run = "npm run start --workspace=server"

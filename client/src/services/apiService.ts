@@ -1,5 +1,6 @@
+import { PaginatedProductsResponse, ApiError, AppConfigType } from "@shared/types";
 import { LRUCache } from "lru-cache";
-import { Product, PaginatedProductsResponse, ApiError, AppConfigType } from "@shared/types";
+import AppConfig from "@client/config";
 
 // TypeScript declaration for Vite's import.meta.glob
 

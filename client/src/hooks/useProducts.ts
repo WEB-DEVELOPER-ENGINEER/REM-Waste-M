@@ -1,6 +1,6 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchProducts } from "../services/apiService";
-import { Product } from "@shared/types";
+import { ApiServiceError, getImageUrlByIndex } from "@client/services/apiService";
 
 // A unique key for this query.
 const productsQueryKey = ["products"];
@@ -12,6 +12,8 @@ const productsQueryKey = ["products"];
  * @returns An object containing the product data, loading states, and fetch functions.
  */
 export const useProducts = () => {
+  const queryClient = useQueryClient();
+
   const {
     data,
     error,

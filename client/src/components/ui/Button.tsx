@@ -1,5 +1,5 @@
 import React, { ButtonHTMLAttributes, forwardRef } from "react";
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -43,6 +43,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    */
   children: React.ReactNode;
 }
+
+type MotionButtonProps = ButtonProps & HTMLMotionProps<"button">;
 
 /**
  * Primary UI component for user interaction
@@ -111,22 +113,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       </>
     );
 
+    const commonProps = {
+      ref,
+      className: buttonStyles,
+      disabled: disabled || isLoading,
+      ...props,
+    };
+
     // Return either a motion button or a regular button
     return animate ? (
-      <motion.button
-        ref={ref}
-        className={buttonStyles}
-        disabled={disabled || isLoading}
-        whileTap={{ scale: 0.97 }}
-        whileHover={{ scale: 1.02 }}
-        {...props}
-      >
+      <motion.button {...commonProps} whileTap={{ scale: 0.97 }} whileHover={{ scale: 1.02 }}>
         {content}
       </motion.button>
     ) : (
-      <button ref={ref} className={buttonStyles} disabled={disabled || isLoading} {...props}>
-        {content}
-      </button>
+      <button {...commonProps}>{content}</button>
     );
   }
 );

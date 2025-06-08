@@ -18,14 +18,16 @@ app.use(express.json());
 app.get('/api/products', productController.getProducts);
 app.get('/api/products/:id', productController.getProductById);
 
-// Serve static files from the React app
-app.use(express.static(path.join(__dirname, '../../client/dist')));
+if (process.env.NODE_ENV === 'production') {
+  // Serve static files from the React app
+  app.use(express.static(path.join(__dirname, '../../client/dist')));
 
-// The "catchall" handler: for any request that doesn't
-// match one above, send back React's index.html file.
-app.get('*', (req: Request, res: Response) => {
-  res.sendFile(path.join(__dirname, '../../client/dist/index.html'));
-});
+  // The "catchall" handler: for any request that doesn't
+  // match one above, send back React's index.html file.
+  app.get('*', (_req: Request, res: Response) => {
+    res.sendFile(path.join(__dirname, '../../client/dist/index.html'));
+  });
+}
 
 // Start server
 const PORT = AppConfig.PORT || 5000;
